@@ -1,136 +1,243 @@
-index.html
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Özhan Yurtseven</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Özhan Yurtseven</title>
 
-<style>
-body {
-  margin: 0;
-  background: #000;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 40px 80px;
-}
-
-h1 {
-  font-size: 48px;
-  margin: 10px 0 40px 0;
-}
-
-.filters {
-  margin-bottom: 40px;
-}
-
-.filters button {
-  background: none;
-  border: none;
-  color: #aaa;
-  margin-right: 20px;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-.filters button.active {
-  color: #fff;
-  text-decoration: underline;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  padding: 0 80px 80px 80px;
-}
-
-.item {
-  position: relative;
-  overflow: hidden;
-  transition: 0.3s ease;
-}
-
-.item img {
-  width: 100%;
-  display: block;
-}
-
-.item.large {
-  grid-column: span 2;
-}
-
-.hidden {
-  opacity: 0;
-  transform: scale(0.95);
-  pointer-events: none;
-}
-
-@media(max-width: 1000px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 600px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
-</head>
-<body>
-
-<header>
-  <div>Hi. I'm Özhan.</div>
-  <h1>Art Director & Designer based in Istanbul</h1>
-
-  <div class="filters">
-    <button class="active" onclick="filter('all')">All</button>
-    <button onclick="filter('branding')">Branding</button>
-    <button onclick="filter('editorial')">Editorial</button>
-    <button onclick="filter('packaging')">Packaging</button>
-  </div>
-</header>
-
-<div class="grid">
-  <div class="item large" data-category="branding">
-    <img src="https://picsum.photos/800/600?1">
-  </div>
-  <div class="item" data-category="editorial">
-    <img src="https://picsum.photos/800/600?2">
-  </div>
-  <div class="item" data-category="packaging">
-    <img src="https://picsum.photos/800/600?3">
-  </div>
-  <div class="item" data-category="branding">
-    <img src="https://picsum.photos/800/600?4">
-  </div>
-  <div class="item" data-category="editorial">
-    <img src="https://picsum.photos/800/600?5">
-  </div>
-</div>
-
-<script>
-function filter(category) {
-  const items = document.querySelectorAll('.item');
-  const buttons = document.querySelectorAll('.filters button');
-
-  buttons.forEach(btn => btn.classList.remove('active'));
-  event.target.classList.add('active');
-
-  items.forEach(item => {
-    if(category === 'all' || item.dataset.category === category) {
-      item.classList.remove('hidden');
-    } else {
-      item.classList.add('hidden');
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --fg:#f2f2f2;
+      --muted:rgba(242,242,242,.65);
+      --gap:16px;
+      --container: min(1280px, calc(100vw - 120px));
     }
-  });
-}
-</script>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
 
+    /* Top bar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:28px 60px 0 60px;
+    }
+    .brand{
+      font-size:22px;
+      font-weight:600;
+      letter-spacing:.2px;
+    }
+    .burger{ width:28px;height:18px; position:relative; opacity:.9; }
+    .burger:before,.burger:after,.burger i{
+      content:""; position:absolute; left:0; right:0; height:2px;
+      background:var(--fg); border-radius:2px;
+    }
+    .burger:before{top:0}
+    .burger i{top:8px}
+    .burger:after{bottom:0}
+
+    /* Header block */
+    .header{
+      width:var(--container);
+      margin:0 auto;
+      padding:34px 0 18px 0;
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:40px;
+      align-items:end;
+    }
+    .hello{
+      color:var(--muted);
+      font-size:16px;
+      margin-bottom:10px;
+      font-style:italic;
+    }
+    h1{
+      margin:0;
+      font-size:54px;
+      line-height:1.06;
+      font-weight:650;
+      letter-spacing:-.6px;
+    }
+
+    /* Filters right */
+    .filters{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+      padding-bottom:8px;
+    }
+    .filters button{
+      appearance:none;
+      border:0;
+      background:transparent;
+      color:var(--muted);
+      font-size:14px;
+      padding:6px 0;
+      cursor:pointer;
+      letter-spacing:.2px;
+    }
+    .filters button.active{
+      color:var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 1px;
+    }
+
+    /* Masonry-ish grid */
+    .wrap{
+      width:var(--container);
+      margin:0 auto;
+      padding:18px 0 80px 0;
+    }
+    .grid{
+      column-count: 3;
+      column-gap: var(--gap);
+    }
+
+    .card{
+      break-inside: avoid;
+      margin: 0 0 var(--gap) 0;
+      position:relative;
+      border-radius: 10px;
+      overflow:hidden;
+      background:#111;
+      transform: translateY(0);
+      transition: opacity .22s ease, transform .22s ease;
+      display:block;
+    }
+
+    .card.large .media{ aspect-ratio: 4 / 5; }
+    .card.normal .media{ aspect-ratio: 4 / 3; }
+
+    .media{
+      width:100%;
+      display:block;
+      object-fit:cover;
+      transform: scale(1);
+      transition: transform .35s ease;
+    }
+
+    .overlay{
+      position:absolute; inset:0;
+      display:flex; align-items:flex-end;
+      padding:16px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.72) 100%);
+      opacity:0;
+      transition: opacity .22s ease;
+    }
+    .meta{ display:flex; gap:10px; align-items:baseline; font-size:14px; letter-spacing:.2px; }
+    .meta b{font-weight:650}
+    .meta span{color:rgba(255,255,255,.75)}
+
+    .card:hover .overlay{opacity:1}
+    .card:hover .media{transform: scale(1.03)}
+
+    .is-hidden{ opacity:0; transform: translateY(10px); pointer-events:none; }
+
+    @media (max-width: 1100px){
+      :root{ --container: min(1100px, calc(100vw - 64px)); }
+      h1{font-size:44px}
+      .grid{column-count:2}
+      .topbar{padding:22px 32px 0 32px}
+    }
+    @media (max-width: 640px){
+      :root{ --container: calc(100vw - 32px); }
+      .header{grid-template-columns:1fr; gap:14px;}
+      .filters{justify-content:flex-start}
+      h1{font-size:34px}
+      .grid{column-count:1}
+      .topbar{padding:18px 16px 0 16px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="brand">Özhan Yurtseven</div>
+    <div class="burger" aria-label="menu"><i></i></div>
+  </div>
+
+  <div class="header">
+    <div>
+      <div class="hello">Hi. I'm Özhan.</div>
+      <h1>Art Director &amp; Designer based in Istanbul</h1>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="branding">Branding</button>
+      <button data-filter="editorial">Editorial</button>
+      <button data-filter="packaging">Packaging</button>
+      <button data-filter="poster">Poster</button>
+      <button data-filter="typeface">Typeface</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="grid" id="grid">
+      <!-- Demo: sonra bunları senin 25 projene çevireceğiz -->
+      <a class="card large" data-cats="branding packaging" href="#">
+        <img class="media" src="https://picsum.photos/1200/1500?1" alt="">
+        <div class="overlay"><div class="meta"><b>Project 01</b><span>2024</span></div></div>
+      </a>
+
+      <a class="card normal" data-cats="editorial" href="#">
+        <img class="media" src="https://picsum.photos/1200/900?2" alt="">
+        <div class="overlay"><div class="meta"><b>Project 02</b><span>2023</span></div></div>
+      </a>
+
+      <a class="card normal" data-cats="packaging" href="#">
+        <img class="media" src="https://picsum.photos/1200/900?3" alt="">
+        <div class="overlay"><div class="meta"><b>Project 03</b><span>2022</span></div></div>
+      </a>
+
+      <a class="card large" data-cats="branding" href="#">
+        <img class="media" src="https://picsum.photos/1200/1500?4" alt="">
+        <div class="overlay"><div class="meta"><b>Project 04</b><span>2021</span></div></div>
+      </a>
+
+      <a class="card normal" data-cats="poster" href="#">
+        <img class="media" src="https://picsum.photos/1200/900?5" alt="">
+        <div class="overlay"><div class="meta"><b>Project 05</b><span>2020</span></div></div>
+      </a>
+
+      <a class="card normal" data-cats="typeface" href="#">
+        <img class="media" src="https://picsum.photos/1200/900?6" alt="">
+        <div class="overlay"><div class="meta"><b>Project 06</b><span>2019</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('#filters button');
+    const cards = document.querySelectorAll('#grid .card');
+
+    function setActive(filter){
+      buttons.forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+      cards.forEach(card => {
+        const cats = (card.dataset.cats || '').split(' ').filter(Boolean);
+        const match = (filter === 'all') || cats.includes(filter);
+        card.classList.toggle('is-hidden', !match);
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setActive(btn.dataset.filter);
+      });
+    });
+  </script>
 </body>
 </html>
