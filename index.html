@@ -1,0 +1,136 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özhan Yurtseven</title>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 40px 80px;
+}
+
+h1 {
+  font-size: 48px;
+  margin: 10px 0 40px 0;
+}
+
+.filters {
+  margin-bottom: 40px;
+}
+
+.filters button {
+  background: none;
+  border: none;
+  color: #aaa;
+  margin-right: 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.filters button.active {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 80px 80px 80px;
+}
+
+.item {
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.item img {
+  width: 100%;
+  display: block;
+}
+
+.item.large {
+  grid-column: span 2;
+}
+
+.hidden {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+@media(max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>Hi. I'm Özhan.</div>
+  <h1>Art Director & Designer based in Istanbul</h1>
+
+  <div class="filters">
+    <button class="active" onclick="filter('all')">All</button>
+    <button onclick="filter('branding')">Branding</button>
+    <button onclick="filter('editorial')">Editorial</button>
+    <button onclick="filter('packaging')">Packaging</button>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="item large" data-category="branding">
+    <img src="https://picsum.photos/800/600?1">
+  </div>
+  <div class="item" data-category="editorial">
+    <img src="https://picsum.photos/800/600?2">
+  </div>
+  <div class="item" data-category="packaging">
+    <img src="https://picsum.photos/800/600?3">
+  </div>
+  <div class="item" data-category="branding">
+    <img src="https://picsum.photos/800/600?4">
+  </div>
+  <div class="item" data-category="editorial">
+    <img src="https://picsum.photos/800/600?5">
+  </div>
+</div>
+
+<script>
+function filter(category) {
+  const items = document.querySelectorAll('.item');
+  const buttons = document.querySelectorAll('.filters button');
+
+  buttons.forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+
+  items.forEach(item => {
+    if(category === 'all' || item.dataset.category === category) {
+      item.classList.remove('hidden');
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+}
+</script>
+
+</body>
+</html>
