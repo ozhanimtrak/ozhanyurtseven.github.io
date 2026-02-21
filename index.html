@@ -4,16 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Özhan Yurtseven</title>
-
   <style>
     :root{
       --bg:#0b0b0b;
-      --fg:#f2f2f2;
-      --muted:rgba(242,242,242,.65);
-      --gap:16px;
-      --container: min(1280px, calc(100vw - 120px));
+      --fg:#f3f3f3;
+      --muted:rgba(243,243,243,.70);
+      --muted2:rgba(243,243,243,.55);
+      --gap:18px;
+      --pad:56px;
+      --max:1280px;
+
+      /* Grid math */
+      --cols:12;
+      --row:92px; /* ekran görüntüsündeki ritmi veren kısım */
     }
+
     *{box-sizing:border-box}
+    html,body{height:100%}
     body{
       margin:0;
       background:var(--bg);
@@ -23,141 +30,173 @@
       text-rendering: geometricPrecision;
     }
 
+    a{color:inherit; text-decoration:none}
+
     /* Top bar */
     .topbar{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:28px var(--pad) 0 var(--pad);
       display:flex;
       align-items:center;
       justify-content:space-between;
-      padding:28px 60px 0 60px;
     }
     .brand{
-      font-size:22px;
+      font-size:20px;
       font-weight:600;
       letter-spacing:.2px;
     }
-    .burger{ width:28px;height:18px; position:relative; opacity:.9; }
+    .burger{width:28px;height:18px; position:relative; opacity:.9}
     .burger:before,.burger:after,.burger i{
-      content:""; position:absolute; left:0; right:0; height:2px;
-      background:var(--fg); border-radius:2px;
+      content:""; position:absolute; left:0; right:0; height:2px; background:var(--fg); border-radius:2px;
     }
     .burger:before{top:0}
     .burger i{top:8px}
     .burger:after{bottom:0}
 
-    /* Header block */
-    .header{
-      width:var(--container);
+    /* Hero */
+    .hero{
+      max-width:var(--max);
       margin:0 auto;
-      padding:34px 0 18px 0;
+      padding:28px var(--pad) 8px var(--pad);
       display:grid;
       grid-template-columns: 1fr auto;
-      gap:40px;
+      gap:28px;
       align-items:end;
     }
     .hello{
-      color:var(--muted);
-      font-size:16px;
-      margin-bottom:10px;
       font-style:italic;
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:10px;
     }
-    h1{
+    .headline{
       margin:0;
-      font-size:54px;
-      line-height:1.06;
       font-weight:650;
+      font-size:48px;
+      line-height:1.08;
       letter-spacing:-.6px;
     }
 
-    /* Filters right */
     .filters{
       display:flex;
       gap:18px;
       align-items:center;
       justify-content:flex-end;
       flex-wrap:wrap;
-      padding-bottom:8px;
+      padding-bottom:6px;
     }
     .filters button{
       appearance:none;
       border:0;
       background:transparent;
-      color:var(--muted);
+      color:var(--muted2);
       font-size:14px;
       padding:6px 0;
       cursor:pointer;
-      letter-spacing:.2px;
     }
     .filters button.active{
       color:var(--fg);
-      text-decoration: underline;
-      text-underline-offset: 6px;
-      text-decoration-thickness: 1px;
+      text-decoration:underline;
+      text-underline-offset:6px;
+      text-decoration-thickness:1px;
     }
 
-    /* Masonry-ish grid */
+    /* Grid wrapper */
     .wrap{
-      width:var(--container);
+      max-width:var(--max);
       margin:0 auto;
-      padding:18px 0 80px 0;
-    }
-    .grid{
-      column-count: 3;
-      column-gap: var(--gap);
+      padding:14px var(--pad) 90px var(--pad);
     }
 
-    .card{
-      break-inside: avoid;
-      margin: 0 0 var(--gap) 0;
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(var(--cols), 1fr);
+      grid-auto-rows: var(--row);
+      gap: var(--gap);
+      grid-auto-flow: dense;
+    }
+
+    /* Tile */
+    .tile{
       position:relative;
-      border-radius: 10px;
       overflow:hidden;
       background:#111;
+      border-radius:0; /* screenshot gibi keskin */
       transform: translateY(0);
-      transition: opacity .22s ease, transform .22s ease;
-      display:block;
+      opacity:1;
+      transition: opacity .22s ease, transform .22s ease, filter .22s ease;
     }
-
-    .card.large .media{ aspect-ratio: 4 / 5; }
-    .card.normal .media{ aspect-ratio: 4 / 3; }
-
-    .media{
+    .tile img{
       width:100%;
-      display:block;
+      height:100%;
       object-fit:cover;
+      display:block;
       transform: scale(1);
       transition: transform .35s ease;
     }
 
+    /* Hover overlay (isteğe göre kapatabiliriz) */
     .overlay{
-      position:absolute; inset:0;
-      display:flex; align-items:flex-end;
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:flex-end;
       padding:16px;
-      background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.72) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0) 48%, rgba(0,0,0,.72) 100%);
       opacity:0;
-      transition: opacity .22s ease;
+      transition: opacity .18s ease;
     }
-    .meta{ display:flex; gap:10px; align-items:baseline; font-size:14px; letter-spacing:.2px; }
+    .meta{
+      display:flex;
+      gap:10px;
+      align-items:baseline;
+      font-size:14px;
+      letter-spacing:.2px;
+    }
     .meta b{font-weight:650}
-    .meta span{color:rgba(255,255,255,.75)}
+    .meta span{color:rgba(255,255,255,.72)}
 
-    .card:hover .overlay{opacity:1}
-    .card:hover .media{transform: scale(1.03)}
+    .tile:hover img{transform: scale(1.03)}
+    .tile:hover .overlay{opacity:1}
 
-    .is-hidden{ opacity:0; transform: translateY(10px); pointer-events:none; }
-
-    @media (max-width: 1100px){
-      :root{ --container: min(1100px, calc(100vw - 64px)); }
-      h1{font-size:44px}
-      .grid{column-count:2}
-      .topbar{padding:22px 32px 0 32px}
+    /* Filter states */
+    .is-off{
+      opacity:.12;
+      filter: grayscale(0.4);
+      pointer-events:none;
     }
-    @media (max-width: 640px){
-      :root{ --container: calc(100vw - 32px); }
-      .header{grid-template-columns:1fr; gap:14px;}
+    .is-hidden{
+      opacity:0;
+      transform: translateY(10px);
+      pointer-events:none;
+      position:relative;
+    }
+
+    /* Span helpers */
+    .c6{grid-column: span 6}
+    .c3{grid-column: span 3}
+    .c4{grid-column: span 4}
+    .c2{grid-column: span 2}
+    .r4{grid-row: span 4}
+    .r5{grid-row: span 5}
+    .r6{grid-row: span 6}
+    .r7{grid-row: span 7}
+    .r8{grid-row: span 8}
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      :root{ --pad:28px; --row:92px; }
+      .headline{font-size:40px}
+    }
+    @media (max-width: 900px){
+      :root{ --cols:8; --row:90px; }
+      .hero{grid-template-columns:1fr; align-items:start}
       .filters{justify-content:flex-start}
-      h1{font-size:34px}
-      .grid{column-count:1}
-      .topbar{padding:18px 16px 0 16px}
+    }
+    @media (max-width: 560px){
+      :root{ --cols:4; --row:88px; --gap:14px; --pad:16px; }
+      .headline{font-size:32px}
     }
   </style>
 </head>
@@ -168,10 +207,10 @@
     <div class="burger" aria-label="menu"><i></i></div>
   </div>
 
-  <div class="header">
+  <div class="hero">
     <div>
       <div class="hello">Hi. I'm Özhan.</div>
-      <h1>Art Director &amp; Designer based in Istanbul</h1>
+      <h1 class="headline">Art Director &amp; Designer based in Istanbul</h1>
     </div>
 
     <div class="filters" id="filters">
@@ -186,56 +225,114 @@
 
   <div class="wrap">
     <div class="grid" id="grid">
-      <!-- Demo: sonra bunları senin 25 projene çevireceğiz -->
-      <a class="card large" data-cats="branding packaging" href="#">
-        <img class="media" src="https://picsum.photos/1200/1500?1" alt="">
-        <div class="overlay"><div class="meta"><b>Project 01</b><span>2024</span></div></div>
+
+      <!-- 1) Sol büyük (screenshot’taki gibi) -->
+      <a class="tile c6 r6" data-cats="branding packaging" href="./p/naji/">
+        <img src="https://picsum.photos/1200/1400?1" alt="">
+        <div class="overlay"><div class="meta"><b>Naji</b><span>2024</span></div></div>
       </a>
 
-      <a class="card normal" data-cats="editorial" href="#">
-        <img class="media" src="https://picsum.photos/1200/900?2" alt="">
-        <div class="overlay"><div class="meta"><b>Project 02</b><span>2023</span></div></div>
+      <!-- 2) Sağ üst iki küçük -->
+      <a class="tile c3 r3" data-cats="editorial" href="./p/typo-matter/">
+        <img src="https://picsum.photos/1000/1000?2" alt="">
+        <div class="overlay"><div class="meta"><b>Typo Matter</b><span>2023</span></div></div>
       </a>
 
-      <a class="card normal" data-cats="packaging" href="#">
-        <img class="media" src="https://picsum.photos/1200/900?3" alt="">
-        <div class="overlay"><div class="meta"><b>Project 03</b><span>2022</span></div></div>
+      <a class="tile c3 r3" data-cats="branding" href="./p/nazimkart/">
+        <img src="https://picsum.photos/1000/1000?3" alt="">
+        <div class="overlay"><div class="meta"><b>NazımKart</b><span>2023</span></div></div>
       </a>
 
-      <a class="card large" data-cats="branding" href="#">
-        <img class="media" src="https://picsum.photos/1200/1500?4" alt="">
-        <div class="overlay"><div class="meta"><b>Project 04</b><span>2021</span></div></div>
+      <!-- 3) Sağda büyük/dikey hissi -->
+      <a class="tile c6 r5" data-cats="branding" href="./p/zaha-hadid/">
+        <img src="https://picsum.photos/1400/1100?4" alt="">
+        <div class="overlay"><div class="meta"><b>Zaha Hadid</b><span>2022</span></div></div>
       </a>
 
-      <a class="card normal" data-cats="poster" href="#">
-        <img class="media" src="https://picsum.photos/1200/900?5" alt="">
-        <div class="overlay"><div class="meta"><b>Project 05</b><span>2020</span></div></div>
+      <!-- 4) Sol altta iki küçük -->
+      <a class="tile c3 r3" data-cats="editorial" href="./p/movers/">
+        <img src="https://picsum.photos/1000/1000?5" alt="">
+        <div class="overlay"><div class="meta"><b>Movers</b><span>2021</span></div></div>
       </a>
 
-      <a class="card normal" data-cats="typeface" href="#">
-        <img class="media" src="https://picsum.photos/1200/900?6" alt="">
-        <div class="overlay"><div class="meta"><b>Project 06</b><span>2019</span></div></div>
+      <a class="tile c3 r3" data-cats="editorial" href="./p/books/">
+        <img src="https://picsum.photos/1000/1000?6" alt="">
+        <div class="overlay"><div class="meta"><b>Books</b><span>2021</span></div></div>
       </a>
+
+      <!-- 5) Sol geniş büyük -->
+      <a class="tile c6 r5" data-cats="packaging" href="./p/black-fruits/">
+        <img src="https://picsum.photos/1400/1100?7" alt="">
+        <div class="overlay"><div class="meta"><b>Black Fruits</b><span>2020</span></div></div>
+      </a>
+
+      <!-- 6) Sağda iki küçük (screenshot’a benzer blok) -->
+      <a class="tile c3 r3" data-cats="branding" href="./p/monogram/">
+        <img src="https://picsum.photos/1000/1000?8" alt="">
+        <div class="overlay"><div class="meta"><b>Monogram</b><span>2020</span></div></div>
+      </a>
+
+      <a class="tile c3 r3" data-cats="branding" href="./p/mic/">
+        <img src="https://picsum.photos/1000/1000?9" alt="">
+        <div class="overlay"><div class="meta"><b>Mic</b><span>2020</span></div></div>
+      </a>
+
+      <!-- 7) Sağda büyük renkli poster seti hissi -->
+      <a class="tile c6 r6" data-cats="poster" href="./p/posters/">
+        <img src="https://picsum.photos/1400/1400?10" alt="">
+        <div class="overlay"><div class="meta"><b>Posters</b><span>2019</span></div></div>
+      </a>
+
+      <!-- 8) Sol altta iki küçük -->
+      <a class="tile c3 r3" data-cats="packaging" href="./p/patterns/">
+        <img src="https://picsum.photos/1000/1000?11" alt="">
+        <div class="overlay"><div class="meta"><b>Patterns</b><span>2019</span></div></div>
+      </a>
+
+      <a class="tile c3 r3" data-cats="editorial" href="./p/print/">
+        <img src="https://picsum.photos/1000/1000?12" alt="">
+        <div class="overlay"><div class="meta"><b>Print</b><span>2019</span></div></div>
+      </a>
+
+      <!-- Buraya 25 projeye kadar aynı mantıkla devam edeceğiz -->
     </div>
   </div>
 
   <script>
     const buttons = document.querySelectorAll('#filters button');
-    const cards = document.querySelectorAll('#grid .card');
+    const tiles = Array.from(document.querySelectorAll('#grid .tile'));
 
-    function setActive(filter){
+    function applyFilter(filter){
       buttons.forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
-      cards.forEach(card => {
-        const cats = (card.dataset.cats || '').split(' ').filter(Boolean);
+
+      tiles.forEach(t => {
+        const cats = (t.dataset.cats || '').split(' ').filter(Boolean);
         const match = (filter === 'all') || cats.includes(filter);
-        card.classList.toggle('is-hidden', !match);
+
+        // “deaktive” hissi (senin tarifin)
+        if(filter === 'all'){
+          t.classList.remove('is-off');
+          t.classList.remove('is-hidden');
+          return;
+        }
+
+        if(match){
+          t.classList.remove('is-off');
+          t.classList.remove('is-hidden');
+        }else{
+          // is-off = sayfada kalsın ama sönsün istersen
+          // is-hidden = tamamen kaybolsun istersen
+          // Sen “diğerleri deaktive olsun” dediğin için is-off kullandım.
+          t.classList.add('is-off');
+          t.classList.remove('is-hidden');
+        }
       });
     }
 
     buttons.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        setActive(btn.dataset.filter);
+        applyFilter(btn.dataset.filter);
       });
     });
   </script>
